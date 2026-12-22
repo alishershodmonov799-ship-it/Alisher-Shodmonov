@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Creator</title>
+<style>
+body {
+  background: #101426;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #202943;
+  padding: 25px;
+  border-radius: 18px;
+}
+textarea {
+  width: 95%;
+  height: 110px;
+  padding: 10px;
+  border-radius: 10px;
+}
+button {
+  background: #7257ff;
+  color: white;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+input { margin: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 AI Video Creator</h1>
+<p>Turn your images into amazing videos</p>
+
+<h3>Upload your image</h3>
+<input type="file" id="photo" accept="image/*">
+
+<h3>Enter your prompt</h3>
+<textarea id="prompt" placeholder="Describe your video..."></textarea>
+
+<br><br>
+<button onclick="createVideo()">Create Video</button>
+<p id="result"></p>
+</div>
+
+<script>
+function createVideo() {
+ const photo = document.getElementById("photo").files[0];
+ const prompt = document.getElementById("prompt").value;
+
+ if (!photo || !prompt) {
+   document.getElementById("result").innerText =
+   "Please upload an image and enter a prompt.";
+   return;
+ }
+
+ document.getElementById("result").innerText =
+ "Your image and prompt are ready. Connect an AI video service to generate the video.";
+}
+</script>
+</body>
+</html>
